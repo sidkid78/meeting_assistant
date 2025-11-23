@@ -1,0 +1,48 @@
+{
+    "meeting_info": {
+      "project_name": "Your Project Name",
+      "meeting_topic": "Meeting Topic (e.g., Sprint Planning, Architecture Review)",
+      "participants": [
+        "Chris",
+        "Team Member 1",
+        "Team Member 2"
+      ],
+      "background": "Brief description of the project and current status",
+      "objectives": [
+        "Meeting objective 1",
+        "Meeting objective 2",
+        "Meeting objective 3"
+      ]
+    },
+    "key_terms": {
+      "SLA": "Service Level Agreement - uptime and performance guarantees",
+      "ROI": "Return on Investment - profit vs cost metric",
+      "API": "Application Programming Interface",
+      "MVP": "Minimum Viable Product - first version with core features",
+      "Tech Debt": "Code that needs refactoring or improvement"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "title": "Project Documentation",
+        "description": "Main project documentation and overview"
+      },
+      {
+        "path": "docs/architecture.md",
+        "title": "System Architecture",
+        "description": "High-level system design and components"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "title": "Change Log",
+        "description": "Recent changes and updates"
+      }
+    ],
+    "folders": [
+      {
+        "path": "docs/",
+        "patterns": ["*.md", "*.txt"],
+        "recursive": false
+      }
+    ]
+  }

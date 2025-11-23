@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Gemini Meeting Assistant &#x1f3a4;&#x1f916;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="gemini-meeting-assistant-">Gemini Meeting Assistant 🎤🤖</h1>
+<p>An AI-powered meeting assistant that listens to meetings in real-time, provides intelligent insights, and can respond on your behalf using your cloned voice.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Real-time Audio Capture</strong>: Captures meeting audio from your microphone or system audio</li>
+<li><strong>Speech-to-Text</strong>: Transcribes speech in real-time with speaker diarization</li>
+<li><strong>AI Analysis</strong>: Uses Gemini 2.5 to understand context and provide insights</li>
+<li><strong>Context Loading</strong>: Load project files (docs, code, specs) to give assistant full background</li>
+<li><strong>Smart Responses</strong>: Generates contextually appropriate responses</li>
+<li><strong>Voice Synthesis</strong>: Can speak responses using your cloned voice</li>
+<li><strong>Three Operating Modes</strong>:
+<ul>
+<li><strong>OBSERVE</strong>: Silent monitoring with insights</li>
+<li><strong>ASSIST</strong>: Suggests responses (you control when to speak)</li>
+<li><strong>ACTIVE</strong>: Automatically responds on your behalf</li>
+</ul>
+</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<pre><code>┌─────────────────┐
+│  Audio Capture  │
+│  (Microphone)   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ Speech-to-Text  │
+│ (Google/Whisper)│
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Gemini 2.5     │
+│  Analysis &amp;     │
+│  Insights       │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│ Text-to-Speech  │
+│ (Voice Clone)   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  Audio Output   │
+│  (Speakers)     │
+└─────────────────┘
+</code></pre>
+<h2 id="installation">Installation</h2>
+<h3 id="1-clone-the-repository">1. Clone the repository</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">cd</span> gemini_meeting_assistant
+</code></pre>
+<h3 id="2-install-python-dependencies">2. Install Python dependencies</h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<h3 id="3-set-up-api-keys">3. Set up API keys</h3>
+<p>Create a <code>.env</code> file:</p>
+<pre><code class="language-bash"><span class="hljs-comment"># Required: Gemini API key</span>
+GEMINI_API_KEY=your_gemini_api_key
+
+<span class="hljs-comment"># Optional: For Google Cloud services (STT/TTS)</span>
+GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+
+<span class="hljs-comment"># Optional: For ElevenLabs voice cloning</span>
+ELEVENLABS_API_KEY=your_elevenlabs_api_key
+</code></pre>
+<h3 id="4-choose-your-components">4. Choose your components</h3>
+<p>The assistant supports multiple providers for each component:</p>
+<h4 id="speech-to-text-options">Speech-to-Text Options:</h4>
+<ol>
+<li>
+<p><strong>Google Cloud Speech-to-Text</strong> (Recommended)</p>
+<ul>
+<li>Best accuracy and speaker diarization</li>
+<li>Requires Google Cloud account</li>
+<li><a href="https://cloud.google.com/speech-to-text/docs/quickstart">Setup guide</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Whisper</strong> (Local, no API required)</p>
+<ul>
+<li>Runs locally on your machine</li>
+<li>Good accuracy but no speaker diarization</li>
+<li><code>pip install openai-whisper</code></li>
+</ul>
+</li>
+</ol>
+<h4 id="text-to-speech-options">Text-to-Speech Options:</h4>
+<ol>
+<li>
+<p><strong>ElevenLabs</strong> (Best quality)</p>
+<ul>
+<li>Excellent voice cloning</li>
+<li>Most natural sounding</li>
+<li><a href="https://elevenlabs.io/">Get API key</a></li>
+</ul>
+</li>
+<li>
+<p><strong>Google Cloud TTS</strong></p>
+<ul>
+<li>Good quality, many voices</li>
+<li>Requires Google Cloud account</li>
+<li><a href="https://cloud.google.com/text-to-speech/docs/quickstart">Setup guide</a></li>
+</ul>
+</li>
+</ol>
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="interactive-mode">Interactive Mode</h3>
+<p>Run the assistant in interactive mode:</p>
+<pre><code class="language-bash">python main.py
+</code></pre>
+<p>You'll be prompted to configure:</p>
+<ul>
+<li>Your name</li>
+<li>Operating mode (OBSERVE/ASSIST/ACTIVE)</li>
+<li>Transcription method (Google/Whisper)</li>
+<li>Voice synthesis provider</li>
+<li>Auto-respond settings</li>
+</ul>
+<h3 id="example-configuration">Example Configuration</h3>
+<p><strong>For testing (no API keys required):</strong></p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> main <span class="hljs-keyword">import</span> MeetingAssistantApp
+<span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> AssistantMode
+
+app = MeetingAssistantApp(
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>,
+    mode=AssistantMode.OBSERVE,
+    use_google_stt=<span class="hljs-literal">False</span>,  <span class="hljs-comment"># Use Whisper locally</span>
+    tts_provider=<span class="hljs-literal">None</span>,      <span class="hljs-comment"># No voice synthesis</span>
+    auto_respond=<span class="hljs-literal">False</span>
+)
+
+<span class="hljs-keyword">await</span> app.start()
+</code></pre>
+<p><strong>For production (with all features):</strong></p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> main <span class="hljs-keyword">import</span> MeetingAssistantApp
+<span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> AssistantMode
+<span class="hljs-keyword">from</span> voice_synthesis <span class="hljs-keyword">import</span> TTSProvider
+
+app = MeetingAssistantApp(
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>,
+    mode=AssistantMode.ASSIST,
+    use_google_stt=<span class="hljs-literal">True</span>,    <span class="hljs-comment"># Google Cloud STT</span>
+    tts_provider=TTSProvider.ELEVENLABS,  <span class="hljs-comment"># ElevenLabs TTS</span>
+    auto_respond=<span class="hljs-literal">False</span>      <span class="hljs-comment"># Manual control</span>
+)
+
+<span class="hljs-keyword">await</span> app.start()
+</code></pre>
+<h2 id="usage-examples">Usage Examples</h2>
+<h3 id="1-silent-observer-mode">1. Silent Observer Mode</h3>
+<p>Monitor meetings and get insights without speaking:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> GeminiMeetingAssistant, AssistantMode
+
+assistant = GeminiMeetingAssistant(
+    mode=AssistantMode.OBSERVE,
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>
+)
+
+<span class="hljs-comment"># Process transcript segments</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">for</span> insight <span class="hljs-keyword">in</span> assistant.stream_insights(transcript_stream):
+    <span class="hljs-keyword">if</span> insight.get(<span class="hljs-string">&quot;key_points&quot;</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;📌 Key Points:&quot;</span>)
+        <span class="hljs-keyword">for</span> point <span class="hljs-keyword">in</span> insight[<span class="hljs-string">&quot;key_points&quot;</span>]:
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;  • <span class="hljs-subst">{point}</span>&quot;</span>)
+</code></pre>
+<h3 id="2-response-assistant-mode">2. Response Assistant Mode</h3>
+<p>Get response suggestions and decide when to use them:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> AssistantMode
+
+assistant = GeminiMeetingAssistant(
+    mode=AssistantMode.ASSIST,
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>
+)
+
+result = <span class="hljs-keyword">await</span> assistant.process_transcript_segment(segment)
+
+<span class="hljs-keyword">if</span> result.get(<span class="hljs-string">&quot;type&quot;</span>) == <span class="hljs-string">&quot;response_needed&quot;</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Priority: <span class="hljs-subst">{result[<span class="hljs-string">&#x27;priority&#x27;</span>]}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Suggested: <span class="hljs-subst">{result[<span class="hljs-string">&#x27;suggested_response&#x27;</span>]}</span>&quot;</span>)
+    
+    <span class="hljs-comment"># Decide whether to speak it</span>
+    <span class="hljs-keyword">if</span> user_approves:
+        <span class="hljs-keyword">await</span> voice_assistant.speak(result[<span class="hljs-string">&#x27;suggested_response&#x27;</span>])
+</code></pre>
+<h3 id="3-active-response-mode">3. Active Response Mode</h3>
+<p>Automatically respond to questions:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> main <span class="hljs-keyword">import</span> MeetingAssistantApp
+<span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> AssistantMode
+<span class="hljs-keyword">from</span> voice_synthesis <span class="hljs-keyword">import</span> TTSProvider
+
+app = MeetingAssistantApp(
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>,
+    mode=AssistantMode.ACTIVE,
+    use_google_stt=<span class="hljs-literal">True</span>,
+    tts_provider=TTSProvider.ELEVENLABS,
+    auto_respond=<span class="hljs-literal">True</span>  <span class="hljs-comment"># Automatically speak responses</span>
+)
+
+<span class="hljs-keyword">await</span> app.start()
+</code></pre>
+<h3 id="4-voice-cloning">4. Voice Cloning</h3>
+<p>Clone your voice for more natural responses:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> voice_synthesis <span class="hljs-keyword">import</span> ElevenLabsTTS
+
+tts = ElevenLabsTTS(api_key=<span class="hljs-string">&quot;your_key&quot;</span>)
+
+<span class="hljs-comment"># Record 5-10 audio samples of your voice (1-2 minutes each)</span>
+audio_files = [
+    <span class="hljs-string">&quot;voice_sample_1.mp3&quot;</span>,
+    <span class="hljs-string">&quot;voice_sample_2.mp3&quot;</span>,
+    <span class="hljs-string">&quot;voice_sample_3.mp3&quot;</span>,
+]
+
+<span class="hljs-comment"># Clone your voice</span>
+voice_id = <span class="hljs-keyword">await</span> tts.clone_voice(
+    name=<span class="hljs-string">&quot;Chris Meeting Assistant&quot;</span>,
+    audio_files=audio_files,
+    description=<span class="hljs-string">&quot;Professional meeting voice&quot;</span>
+)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Voice cloned! ID: <span class="hljs-subst">{voice_id}</span>&quot;</span>)
+
+<span class="hljs-comment"># Use cloned voice</span>
+tts = ElevenLabsTTS(api_key=<span class="hljs-string">&quot;your_key&quot;</span>, voice_id=voice_id)
+</code></pre>
+<h3 id="5-context-management-">5. Context Management 📚</h3>
+<p><strong>NEW!</strong> Give your assistant context about your project:</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> context_manager <span class="hljs-keyword">import</span> ContextManager
+<span class="hljs-keyword">from</span> meeting_assistant <span class="hljs-keyword">import</span> GeminiMeetingAssistant, AssistantMode
+
+<span class="hljs-comment"># Create context manager</span>
+ctx_mgr = ContextManager()
+
+<span class="hljs-comment"># Add meeting info</span>
+ctx_mgr.set_meeting_info(
+    project_name=<span class="hljs-string">&quot;AI Agent Development&quot;</span>,
+    meeting_topic=<span class="hljs-string">&quot;Q4 Sprint Planning&quot;</span>,
+    participants=[<span class="hljs-string">&quot;Chris&quot;</span>, <span class="hljs-string">&quot;Sarah&quot;</span>, <span class="hljs-string">&quot;Mike&quot;</span>],
+    background=<span class="hljs-string">&quot;Building autonomous AI systems with GenAI SDK&quot;</span>,
+    objectives=[
+        <span class="hljs-string">&quot;Review Q3 accomplishments&quot;</span>,
+        <span class="hljs-string">&quot;Prioritize Q4 features&quot;</span>
+    ]
+)
+
+<span class="hljs-comment"># Add key terms your team uses</span>
+ctx_mgr.add_key_terms({
+    <span class="hljs-string">&quot;MCP&quot;</span>: <span class="hljs-string">&quot;Model Context Protocol for tool integration&quot;</span>,
+    <span class="hljs-string">&quot;Orchestrator&quot;</span>: <span class="hljs-string">&quot;Main agent coordinating sub-agents&quot;</span>
+})
+
+<span class="hljs-comment"># Add reference files</span>
+<span class="hljs-keyword">await</span> ctx_mgr.add_file(<span class="hljs-string">&quot;README.md&quot;</span>, title=<span class="hljs-string">&quot;Project Docs&quot;</span>)
+<span class="hljs-keyword">await</span> ctx_mgr.add_file(<span class="hljs-string">&quot;docs/architecture.pdf&quot;</span>)
+<span class="hljs-keyword">await</span> ctx_mgr.add_folder(<span class="hljs-string">&quot;docs/&quot;</span>, file_patterns=[<span class="hljs-string">&quot;*.md&quot;</span>])
+
+<span class="hljs-comment"># Create assistant with context</span>
+assistant = GeminiMeetingAssistant(
+    mode=AssistantMode.ASSIST,
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>,
+    context_manager=ctx_mgr  <span class="hljs-comment"># Pass context here!</span>
+)
+
+<span class="hljs-comment"># Now the assistant knows about your project!</span>
+</code></pre>
+<p><strong>Supported Files</strong>: .txt, .md, .pdf, .docx, .py, .js, .json, images</p>
+<p>See <code>context_examples.py</code> for more detailed usage patterns.</p>
+<h2 id="operating-modes-explained">Operating Modes Explained</h2>
+<h3 id="observe-mode">OBSERVE Mode</h3>
+<ul>
+<li><strong>Silent monitoring</strong>: Assistant never speaks</li>
+<li><strong>Provides insights</strong>: Key points, action items, questions</li>
+<li><strong>Best for</strong>: Taking notes, learning from meetings</li>
+</ul>
+<h3 id="assist-mode">ASSIST Mode</h3>
+<ul>
+<li><strong>Suggests responses</strong>: When someone asks you a question</li>
+<li><strong>Manual control</strong>: You decide when to speak</li>
+<li><strong>Best for</strong>: Active participation with AI backup</li>
+</ul>
+<h3 id="active-mode">ACTIVE Mode</h3>
+<ul>
+<li><strong>Automatic responses</strong>: Speaks on your behalf</li>
+<li><strong>Context-aware</strong>: Only responds when appropriate</li>
+<li><strong>Best for</strong>: Multitasking, semi-automated participation</li>
+</ul>
+<p>⚠️ <strong>Note</strong>: ACTIVE mode should be used carefully and with disclosure to meeting participants.</p>
+<h2 id="meeting-summary">Meeting Summary</h2>
+<p>After each meeting, get an automatic summary:</p>
+<pre><code class="language-python">summary = assistant.get_meeting_summary()
+
+<span class="hljs-comment"># Contains:</span>
+<span class="hljs-comment"># - Main topics discussed</span>
+<span class="hljs-comment"># - Key decisions made</span>
+<span class="hljs-comment"># - Action items with owners</span>
+<span class="hljs-comment"># - Open questions</span>
+<span class="hljs-comment"># - Next steps</span>
+</code></pre>
+<p>Transcripts are automatically saved to JSON files with timestamps.</p>
+<h2 id="configuration-options">Configuration Options</h2>
+<h3 id="audio-configuration">Audio Configuration</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> audio_transcription <span class="hljs-keyword">import</span> AudioConfig
+
+config = AudioConfig(
+    sample_rate=<span class="hljs-number">16000</span>,    <span class="hljs-comment"># Hz</span>
+    channels=<span class="hljs-number">1</span>,           <span class="hljs-comment"># Mono</span>
+    chunk_duration=<span class="hljs-number">0.5</span>,   <span class="hljs-comment"># seconds</span>
+    device=<span class="hljs-literal">None</span>           <span class="hljs-comment"># None = default device</span>
+)
+</code></pre>
+<h3 id="voice-configuration">Voice Configuration</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> voice_synthesis <span class="hljs-keyword">import</span> VoiceConfig, TTSProvider
+
+config = VoiceConfig(
+    provider=TTSProvider.ELEVENLABS,
+    voice_id=<span class="hljs-string">&quot;your_cloned_voice_id&quot;</span>,
+    speed=<span class="hljs-number">1.0</span>,      <span class="hljs-comment"># 0.5 - 2.0</span>
+    pitch=<span class="hljs-number">0.0</span>,      <span class="hljs-comment"># -20 to 20</span>
+    volume_db=<span class="hljs-number">0.0</span>   <span class="hljs-comment"># Volume adjustment</span>
+)
+</code></pre>
+<h3 id="gemini-configuration">Gemini Configuration</h3>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> google.genai <span class="hljs-keyword">import</span> types
+
+config = types.GenerateContentConfig(
+    temperature=<span class="hljs-number">0.7</span>,
+    thinking_config=types.ThinkingConfig(
+        thinking_budget=<span class="hljs-number">1024</span>  <span class="hljs-comment"># Enable thinking</span>
+    )
+)
+</code></pre>
+<h2 id="system-requirements">System Requirements</h2>
+<ul>
+<li><strong>Python</strong>: 3.10+</li>
+<li><strong>RAM</strong>: 4GB minimum (8GB recommended with Whisper)</li>
+<li><strong>Audio</strong>: Microphone and speakers</li>
+<li><strong>Internet</strong>: Required for cloud services (optional for local Whisper)</li>
+</ul>
+<h2 id="privacy--ethics">Privacy &amp; Ethics</h2>
+<p>⚠️ <strong>Important Considerations</strong>:</p>
+<ol>
+<li><strong>Consent</strong>: Always inform meeting participants about the assistant</li>
+<li><strong>Recording Laws</strong>: Check local laws about recording conversations</li>
+<li><strong>Data Privacy</strong>: Transcripts and audio are processed by cloud services</li>
+<li><strong>Disclosure</strong>: Make it clear when AI is responding on your behalf</li>
+<li><strong>Context</strong>: Use ACTIVE mode only in appropriate settings</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="audio-not-capturing">Audio not capturing</h3>
+<pre><code class="language-bash"><span class="hljs-comment"># List available audio devices</span>
+python -c <span class="hljs-string">&quot;from audio_transcription import AudioStreamCapture; \
+           print(AudioStreamCapture().list_audio_devices())&quot;</span>
+</code></pre>
+<h3 id="google-cloud-authentication">Google Cloud authentication</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">export</span> GOOGLE_APPLICATION_CREDENTIALS=<span class="hljs-string">&quot;/path/to/service-account.json&quot;</span>
+</code></pre>
+<h3 id="whisper-running-slow">Whisper running slow</h3>
+<ul>
+<li>Use smaller model: <code>model_size=&quot;tiny&quot;</code> or <code>model_size=&quot;base&quot;</code></li>
+<li>Or use GPU: Install with <code>pip install openai-whisper[cuda]</code></li>
+</ul>
+<h3 id="no-voice-output">No voice output</h3>
+<p>Check audio player:</p>
+<pre><code class="language-bash">python -c <span class="hljs-string">&quot;import sounddevice as sd; print(sd.query_devices())&quot;</span>
+</code></pre>
+<h2 id="advanced-usage">Advanced Usage</h2>
+<h3 id="custom-system-instructions">Custom System Instructions</h3>
+<pre><code class="language-python">assistant = GeminiMeetingAssistant(
+    mode=AssistantMode.ASSIST,
+    user_name=<span class="hljs-string">&quot;Chris&quot;</span>
+)
+
+<span class="hljs-comment"># Override system instruction</span>
+assistant.chat = client.chats.create(
+    model=<span class="hljs-string">&#x27;gemini-2.5-flash&#x27;</span>,
+    config=types.GenerateContentConfig(
+        system_instruction=<span class="hljs-string">&quot;&quot;&quot;
+        You are a technical meeting assistant for a software engineer.
+        Focus on: architecture decisions, code reviews, sprint planning.
+        Be concise and technical.
+        &quot;&quot;&quot;</span>
+    )
+)
+</code></pre>
+<h3 id="integrate-with-meeting-platforms">Integrate with Meeting Platforms</h3>
+<p>For Zoom/Teams/Meet integration, capture system audio:</p>
+<p><strong>macOS:</strong></p>
+<ul>
+<li>Use <a href="https://github.com/ExistentialAudio/BlackHole">BlackHole</a> for system audio routing</li>
+</ul>
+<p><strong>Windows:</strong></p>
+<ul>
+<li>Use <a href="https://vb-audio.com/Cable/">VB-Audio Virtual Cable</a></li>
+</ul>
+<p><strong>Linux:</strong></p>
+<ul>
+<li>Use PulseAudio loopback</li>
+</ul>
+<h2 id="roadmap">Roadmap</h2>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> GUI interface with live transcript display</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Meeting platform integrations (Zoom SDK, Teams)</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Multi-language support</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Emotion detection and sentiment analysis</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Meeting recording and playback</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Calendar integration for automatic meeting detection</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Custom wake words for assistant activation</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Export summaries to Notion/Docs</li>
+</ul>
+<h2 id="contributing">Contributing</h2>
+<p>Contributions welcome! Please:</p>
+<ol>
+<li>Fork the repository</li>
+<li>Create a feature branch</li>
+<li>Submit a pull request</li>
+</ol>
+<h2 id="license">License</h2>
+<p>MIT License - see LICENSE file for details</p>
+<h2 id="credits">Credits</h2>
+<p>Built with:</p>
+<ul>
+<li><a href="https://ai.google.dev/">Google Gemini 2.5</a> - AI analysis</li>
+<li><a href="https://cloud.google.com/speech-to-text">Google Cloud Speech-to-Text</a> - Transcription</li>
+<li><a href="https://openai.com/research/whisper">OpenAI Whisper</a> - Local STT</li>
+<li><a href="https://elevenlabs.io/">ElevenLabs</a> - Voice cloning</li>
+<li><a href="https://python-sounddevice.readthedocs.io/">sounddevice</a> - Audio I/O</li>
+</ul>
+<h2 id="support">Support</h2>
+<p>For issues and questions:</p>
+<ul>
+<li>Open an issue on GitHub</li>
+<li>Check existing issues for solutions</li>
+<li>Review troubleshooting section above</li>
+</ul>
+<hr>
+<p><strong>Made with ❤️ for better meetings</strong></p>
+
+            
+            
+        </body>
+        </html>
