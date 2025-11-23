@@ -1,11 +1,12 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Gemini Meeting Assistant"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "elevenlabs>=2.24.0",
+    "fastapi>=0.121.3",
     "google-cloud>=0.34.0",
     "google-cloud-speech>=2.34.0",
     "google-cloud-texttospeech>=2.33.0",
@@ -14,5 +15,6 @@ dependencies = [
     "pillow>=12.0.0",
     "sounddevice>=0.5.3",
     "soundfile>=0.13.1",
+    "uvicorn>=0.38.0",
     "whisper>=1.1.10",
 ]
